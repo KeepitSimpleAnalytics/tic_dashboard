@@ -1,0 +1,236 @@
+@tailwind base;
+@tailwind components;
+@tailwind utilities;
+
+/* Custom base styles */
+@layer base {
+  * {
+    @apply border-slate-800;
+  }
+
+  body {
+    @apply bg-slate-950 text-slate-100;
+    font-feature-settings: "rlig" 1, "calt" 1;
+  }
+
+  /* Custom scrollbar */
+  ::-webkit-scrollbar {
+    width: 8px;
+    height: 8px;
+  }
+
+  ::-webkit-scrollbar-track {
+    @apply bg-slate-900;
+  }
+
+  ::-webkit-scrollbar-thumb {
+    @apply bg-slate-700 rounded-full;
+  }
+
+  ::-webkit-scrollbar-thumb:hover {
+    @apply bg-slate-600;
+  }
+}
+
+/* Premium component styles */
+@layer components {
+  /* Glassmorphic card */
+  .glass-card {
+    @apply bg-white/5 backdrop-blur-xl border border-white/10 rounded-xl;
+    @apply shadow-lg shadow-black/20;
+    @apply transition-all duration-300;
+  }
+
+  .glass-card:hover {
+    @apply border-white/20 shadow-xl shadow-primary-500/10;
+  }
+
+  /* Gradient text */
+  .gradient-text {
+    @apply bg-gradient-to-r from-indigo-400 via-purple-400 to-cyan-400;
+    @apply bg-clip-text text-transparent;
+  }
+
+  /* Glowing button */
+  .btn-glow {
+    @apply relative overflow-hidden;
+    @apply bg-gradient-to-r from-primary-500 to-primary-600;
+    @apply text-white font-medium px-4 py-2 rounded-lg;
+    @apply transition-all duration-300;
+    @apply hover:shadow-glow hover:scale-[1.02];
+    @apply active:scale-[0.98];
+  }
+
+  .btn-glow::before {
+    content: '';
+    @apply absolute inset-0 bg-gradient-to-r from-transparent via-white/20 to-transparent;
+    @apply -translate-x-full;
+    @apply transition-transform duration-500;
+  }
+
+  .btn-glow:hover::before {
+    @apply translate-x-full;
+  }
+
+  /* Shimmer loading effect */
+  .shimmer {
+    @apply relative overflow-hidden;
+    @apply bg-slate-800;
+  }
+
+  .shimmer::after {
+    content: '';
+    @apply absolute inset-0;
+    @apply bg-gradient-to-r from-transparent via-white/10 to-transparent;
+    @apply animate-shimmer;
+  }
+
+  /* Stat card with glow */
+  .stat-card {
+    @apply glass-card p-6;
+    @apply relative overflow-hidden;
+  }
+
+  .stat-card::before {
+    content: '';
+    @apply absolute -top-24 -right-24 w-48 h-48;
+    @apply bg-gradient-radial from-primary-500/20 to-transparent;
+    @apply rounded-full blur-2xl;
+  }
+
+  /* Data grid */
+  .data-grid {
+    @apply bg-slate-900/50 rounded-lg overflow-hidden;
+    @apply border border-slate-800;
+  }
+
+  .data-grid th {
+    @apply bg-slate-900 text-slate-400 font-medium text-sm;
+    @apply px-4 py-3 text-left;
+  }
+
+  .data-grid td {
+    @apply px-4 py-3 border-t border-slate-800;
+    @apply transition-colors duration-150;
+  }
+
+  .data-grid tr:hover td {
+    @apply bg-slate-800/50;
+  }
+
+  /* Chart container */
+  .chart-container {
+    @apply glass-card p-4;
+    @apply relative;
+  }
+
+  .chart-container::before {
+    content: '';
+    @apply absolute bottom-0 left-0 right-0 h-px;
+    @apply bg-gradient-to-r from-transparent via-primary-500/50 to-transparent;
+  }
+}
+
+/* Utility animations */
+@layer utilities {
+  /* Mesh gradient background */
+  .mesh-background {
+    background:
+      radial-gradient(at 40% 20%, rgb(99 102 241 / 0.15) 0px, transparent 50%),
+      radial-gradient(at 80% 0%, rgb(139 92 246 / 0.15) 0px, transparent 50%),
+      radial-gradient(at 0% 50%, rgb(34 211 238 / 0.1) 0px, transparent 50%),
+      radial-gradient(at 80% 50%, rgb(99 102 241 / 0.1) 0px, transparent 50%),
+      radial-gradient(at 0% 100%, rgb(139 92 246 / 0.1) 0px, transparent 50%);
+    animation: gradient 15s ease infinite;
+    background-size: 200% 200%;
+  }
+
+  /* Pulsing dot indicator */
+  .pulse-dot {
+    @apply relative;
+  }
+
+  .pulse-dot::before {
+    content: '';
+    @apply absolute w-2 h-2 rounded-full bg-emerald-500;
+    @apply animate-ping;
+  }
+
+  .pulse-dot::after {
+    content: '';
+    @apply absolute w-2 h-2 rounded-full bg-emerald-500;
+  }
+
+  /* Frosted glass effect */
+  .frosted {
+    @apply backdrop-blur-xl backdrop-saturate-150;
+    background: rgba(255, 255, 255, 0.05);
+  }
+
+  /* Number display */
+  .number-display {
+    @apply font-mono text-4xl font-bold tracking-tight;
+    @apply bg-gradient-to-br from-white to-slate-300 bg-clip-text text-transparent;
+  }
+
+  /* Badge styles */
+  .badge {
+    @apply inline-flex items-center px-2.5 py-0.5 rounded-full text-xs font-medium;
+  }
+
+  .badge-success {
+    @apply badge bg-emerald-500/20 text-emerald-400 ring-1 ring-emerald-500/30;
+  }
+
+  .badge-warning {
+    @apply badge bg-amber-500/20 text-amber-400 ring-1 ring-amber-500/30;
+  }
+
+  .badge-danger {
+    @apply badge bg-rose-500/20 text-rose-400 ring-1 ring-rose-500/30;
+  }
+
+  .badge-info {
+    @apply badge bg-primary-500/20 text-primary-400 ring-1 ring-primary-500/30;
+  }
+}
+
+/* Map styles */
+.mapboxgl-map {
+  @apply rounded-lg overflow-hidden;
+}
+
+.mapboxgl-popup-content {
+  @apply bg-slate-900/95 backdrop-blur-xl text-slate-100 rounded-lg shadow-xl;
+  @apply border border-slate-700 p-3;
+}
+
+.mapboxgl-popup-tip {
+  @apply border-t-slate-900/95;
+}
+
+/* Recharts customization */
+.recharts-tooltip-wrapper {
+  @apply !outline-none;
+}
+
+.recharts-default-tooltip {
+  @apply !bg-slate-900/95 !backdrop-blur-xl !border-slate-700 !rounded-lg !shadow-xl;
+}
+
+.recharts-tooltip-label {
+  @apply !text-slate-300 !font-medium;
+}
+
+.recharts-cartesian-grid-horizontal line,
+.recharts-cartesian-grid-vertical line {
+  @apply stroke-slate-800;
+}
+
+.recharts-cartesian-axis-tick-value {
+  @apply fill-slate-400 text-xs;
+}
+
+.recharts-legend-item-text {
+  @apply !text-slate-300;
+}

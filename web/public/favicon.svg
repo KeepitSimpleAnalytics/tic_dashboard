@@ -1,0 +1,17 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 100 100">
+  <defs>
+    <linearGradient id="grad" x1="0%" y1="0%" x2="100%" y2="100%">
+      <stop offset="0%" style="stop-color:#6366f1;stop-opacity:1" />
+      <stop offset="100%" style="stop-color:#8b5cf6;stop-opacity:1" />
+    </linearGradient>
+  </defs>
+  <rect width="100" height="100" rx="20" fill="url(#grad)"/>
+  <g fill="white" stroke="white" stroke-width="2">
+    <path d="M30 50 L45 35 L60 55 L75 30" fill="none" stroke-linecap="round" stroke-linejoin="round" stroke-width="6"/>
+    <circle cx="30" cy="50" r="5"/>
+    <circle cx="45" cy="35" r="5"/>
+    <circle cx="60" cy="55" r="5"/>
+    <circle cx="75" cy="30" r="5"/>
+  </g>
+  <text x="50" y="80" text-anchor="middle" font-family="system-ui" font-size="16" font-weight="bold" fill="white" opacity="0.8">TiC</text>
+</svg>

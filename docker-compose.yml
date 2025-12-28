@@ -1,0 +1,88 @@
+version: '3.8'
+
+services:
+  # ClickHouse database - assumes existing service or external connection
+  # Uncomment if you need a local ClickHouse instance
+  # clickhouse:
+  #   image: clickhouse/clickhouse-server:24.1
+  #   container_name: tic-clickhouse
+  #   ports:
+  #     - "8123:8123"
+  #     - "9000:9000"
+  #   volumes:
+  #     - clickhouse_data:/var/lib/clickhouse
+  #   environment:
+  #     - CLICKHOUSE_DB=tic
+  #     - CLICKHOUSE_USER=default
+  #     - CLICKHOUSE_PASSWORD=
+  #   healthcheck:
+  #     test: ["CMD", "clickhouse-client", "--query", "SELECT 1"]
+  #     interval: 10s
+  #     timeout: 5s
+  #     retries: 5
+
+  # FastAPI Backend
+  tic-dashboard-api:
+    build:
+      context: ./api
+      dockerfile: Dockerfile
+    container_name: tic-dashboard-api
+    ports:
+      - "8050:8050"
+    environment:
+      - CLICKHOUSE_HOST=${CLICKHOUSE_HOST:-clickhouse}
+      - CLICKHOUSE_HTTP_PORT=${CLICKHOUSE_HTTP_PORT:-8123}
+      - CLICKHOUSE_DB=${CLICKHOUSE_DB:-tic}
+      - CLICKHOUSE_USER=${CLICKHOUSE_USER:-default}
+      - CLICKHOUSE_PASSWORD=${CLICKHOUSE_PASSWORD:-}
+      - API_DEBUG=${API_DEBUG:-false}
+      - API_CORS_ORIGINS=${API_CORS_ORIGINS:-http://localhost:3050}
+    volumes:
+      - ./api/src:/app/src:ro
+    # depends_on:
+    #   clickhouse:
+    #     condition: service_healthy
+    healthcheck:
+      test: ["CMD", "curl", "-f", "http://localhost:8050/health"]
+      interval: 30s
+      timeout: 10s
+      retries: 3
+    restart: unless-stopped
+
+  # React Frontend
+  tic-dashboard:
+    build:
+      context: ./web
+      dockerfile: Dockerfile
+      # Note: Don't set VITE_API_URL - use relative /api paths for nginx proxying
+    container_name: tic-dashboard
+    ports:
+      - "3050:80"
+    depends_on:
+      - tic-dashboard-api
+    restart: unless-stopped
+
+  # Development frontend (hot reload)
+  tic-dashboard-dev:
+    image: node:20-alpine
+    container_name: tic-dashboard-dev
+    working_dir: /app
+    ports:
+      - "5173:5173"  # Dev server stays on 5173
+    volumes:
+      - ./web:/app
+      - /app/node_modules
+    command: sh -c "npm install && npm run dev -- --host 0.0.0.0"
+    environment:
+      - VITE_API_URL=http://tic-dashboard-api:8050
+      - VITE_WS_URL=ws://tic-dashboard-api:8050
+    profiles:
+      - dev
+
+volumes:
+  clickhouse_data:
+
+networks:
+  default:
+    name: tic-network
+    external: true
